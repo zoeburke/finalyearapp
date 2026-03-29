@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FAF6F0">
+<title>Final Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #FAF6F0;
+  --surface: #FFFFFF;
+  --card:    #F5EFE7;
+  --ink:     #1A1208;
+  --ink2:    #7A6A58;
+  --ink3:    #B8A898;
+  --border:  #E8DDD0;
+  --pink:    #D94F72;
+  --pink-lt: #FCEDF3;
+  --orange:  #E8703A;
+  --orange-lt:#FEF1EA;
+  --purple:  #7C4DCC;
+  --purple-lt:#F0EBFC;
+  --sage:    #4E8860;
+  --sage-lt: #EAF3EC;
+  --gold:    #B8780A;
+  --gold-lt: #FEF5E4;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; background:var(--bg); color:var(--ink); font-family:'DM Sans', sans-serif; overflow:hidden; }
+
+.app { display:flex; flex-direction:column; height:100%; max-width:430px; margin:0 auto; }
+
+/* ── SCROLL ── */
+.scroll { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-bottom:calc(var(--safe-bot) + 72px); }
+
+/* ── NAV ── */
+.nav {
+  position:fixed; bottom:0; left:0; right:0; max-width:430px; margin:0 auto;
+  background:rgba(250,246,240,0.95); border-top:1px solid var(--border);
+  display:flex; padding-bottom:var(--safe-bot); z-index:100;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+.nb {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:10px 0; background:none; border:none; cursor:pointer; color:var(--ink3);
+  font-family:'DM Sans', sans-serif; font-size:10px; font-weight:400;
+  letter-spacing:0.01em; transition:color 0.2s;
+}
+.nb.active { color:var(--ink); }
+.nb svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.nb-dot { width:4px; height:4px; border-radius:50%; background:var(--pink); opacity:0; transition:opacity 0.2s; }
+.nb.active .nb-dot { opacity:1; }
+
+/* ── VIEWS ── */
+.view { display:none; flex-direction:column; }
+.view.active { display:flex; }
+
+/* ══════════════════════════════
+   HOME
+══════════════════════════════ */
+
+/* Date greeting */
+.greeting {
+  padding: calc(var(--safe-top) + 22px) 24px 0;
+}
+.greeting-date {
+  font-family:'DM Mono', monospace; font-size:10px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--ink3); margin-bottom:4px;
+}
+.greeting-name {
+  font-family:'Playfair Display', serif; font-size:28px; font-weight:600;
+  color:var(--ink); line-height:1.15;
+}
+.greeting-name em { font-style:italic; color:var(--pink); }
+
+/* Rowing banner */
+.rowing-banner {
+  display:none; margin:16px 24px 0;
+  background:var(--purple-lt); border:1px solid rgba(124,77,204,0.2);
+  padding:11px 14px; align-items:center; gap:10px; border-radius:2px;
+}
+.rowing-banner.show { display:flex; }
+.rowing-banner-text { font-size:13px; color:var(--purple); font-weight:500; line-height:1.3; }
+.rowing-banner-sub { font-family:'DM Mono', monospace; font-size:9px; color:var(--purple); opacity:0.7; margin-top:1px; }
+
+/* Countdown card */
+.cd-card {
+  margin:18px 24px 0;
+  background:linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+  padding:22px 22px 18px; position:relative; overflow:hidden;
+}
+.cd-card::before {
+  content:''; position:absolute; top:-40px; right:-40px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.cd-eyebrow {
+  font-family:'DM Mono', monospace; font-size:9px; letter-spacing:0.16em;
+  text-transform:uppercase; color:rgba(255,255,255,0.65); margin-bottom:8px;
+  position:relative; z-index:1;
+}
+.cd-main {
+  display:flex; align-items:baseline; gap:8px; margin-bottom:2px;
+  position:relative; z-index:1;
+}
+.cd-num {
+  font-family:'Playfair Display', serif; font-size:72px; font-weight:700;
+  color:#fff; line-height:1;
+}
+.cd-unit {
+  font-family:'Playfair Display', serif; font-size:22px; font-style:italic;
+  color:rgba(255,255,255,0.8); line-height:1;
+}
+.cd-sub {
+  font-family:'DM Mono', monospace; font-size:9.5px; letter-spacing:0.08em;
+  color:rgba(255,255,255,0.6); position:relative; z-index:1; margin-bottom:14px;
+}
+.cd-live {
+  font-family:'DM Mono', monospace; font-size:9px; letter-spacing:0.06em;
+  color:rgba(255,255,255,0.5); position:relative; z-index:1;
+}
+
+/* Streaks ribbon */
+.ribbon {
+  display:flex; margin:14px 24px 0; gap:0;
+  background:var(--surface); border:1px solid var(--border);
+}
+.rib-item {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  padding:12px 4px; border-right:1px solid var(--border); cursor:default;
+}
+.rib-item:last-child { border-right:none; }
+.rib-num {
+  font-family:'Playfair Display', serif; font-size:22px; font-weight:700;
+  line-height:1; margin-bottom:3px;
+}
+.rib-label {
+  font-family:'DM Mono', monospace; font-size:7px; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--ink3); text-align:center;
+}
+
+/* Journey / Timeline */
+.journey-wrap {
+  margin:18px 24px 0;
+}
+.journey-label {
+  font-family:'DM Mono', monospace; font-size:9px; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--ink3); margin-bottom:10px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.journey-pct { color:var(--pink); font-weight:400; }
+.journey-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.journey-scroll::-webkit-scrollbar { display:none; }
+.journey-rail {
+  display:flex; align-items:flex-start; min-width:max-content;
+  padding:8px 0 4px; position:relative;
+}
+.j-track {
+  position:absolute; top:18px; left:0; right:0; height:2px;
+  background:var(--border); z-index:0;
+}
+.j-prog {
+  position:absolute; top:18px; left:0; height:2px;
+  background:linear-gradient(90deg, var(--pink), var(--orange));
+  z-index:1; transition:width 1.2s ease;
+}
+.jms {
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; z-index:2; width:78px;
+}
+.jms-dot {
+  width:16px; height:16px; border-radius:50%;
+  border:2px solid var(--border); background:var(--bg);
+  margin-bottom:8px; flex-shrink:0; transition:all 0.3s;
+}
+.jms-dot.past   { background:var(--pink); border-color:var(--pink); }
+.jms-dot.now    { background:var(--orange); border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,112,58,0.15); }
+.jms-dot.future { background:var(--bg); border-color:#D8CCB8; }
+.jms-dot.end    { background:var(--purple); border-color:var(--purple); }
+.jms-name {
+  font-family:'DM Sans', sans-serif; font-size:9.5px; font-weight:500;
+  color:var(--ink2); text-align:center; line-height:1.25; margin-bottom:2px;
+}
+.jms-name.dim { color:var(--ink3); font-weight:400; }
+.jms-date {
+  font-family:'DM Mono', monospace; font-size:8px; color:var(--ink3); text-align:center;
+}
+
+/* Check-ins */
+.checkins-head {
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:20px 24px 12px;
+}
+.checkins-title {
+  font-family:'Playfair Display', serif; font-size:20px; font-weight:600; color:var(--ink);
+}
+.checkins-count {
+  font-family:'DM Mono', monospace; font-size:9.5px; color:var(--pink); letter-spacing:0.04em;
+}
+.checks-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 24px 20px;
+}
+.cc {
+  background:var(--surface); border:1px solid var(--border);
+  padding:14px 13px; cursor:pointer; transition:all 0.2s;
+  position:relative; user-select:none; border-radius:2px;
+}
+.cc:active { transform:scale(0.97); }
+.cc.wide { grid-column:span 2; display:flex; align-items:center; gap:12px; }
+.cc.wide .cc-icon { margin-bottom:0; }
+.cc.wide .cc-body { flex:1; }
+.cc-check {
+  position:absolute; top:10px; right:10px; width:18px; height:18px;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity 0.2s; flex-shrink:0;
+}
+.cc-check svg { width:9px; height:9px; stroke:#fff; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.cc-icon { font-size:22px; display:block; margin-bottom:8px; }
+.cc-name { font-size:13px; font-weight:500; color:var(--ink); margin-bottom:2px; }
+.cc-status { font-family:'DM Mono', monospace; font-size:9px; color:var(--ink3); }
+
+/* Done states */
+.cc.done-exercise  { background:var(--pink-lt);   border-color:rgba(217,79,114,0.25); }
+.cc.done-sober     { background:var(--purple-lt);  border-color:rgba(124,77,204,0.25); }
+.cc.done-outside   { background:var(--orange-lt);  border-color:rgba(232,112,58,0.25); }
+.cc.done-reading   { background:var(--sage-lt);    border-color:rgba(78,136,96,0.25); }
+.cc.done-weight    { background:var(--gold-lt);    border-color:rgba(184,120,10,0.25); }
+
+.cc.done-exercise  .cc-check { background:var(--pink);   opacity:1; }
+.cc.done-sober     .cc-check { background:var(--purple); opacity:1; }
+.cc.done-outside   .cc-check { background:var(--orange); opacity:1; }
+.cc.done-reading   .cc-check { background:var(--sage);   opacity:1; }
+.cc.done-weight    .cc-check { background:var(--gold);   opacity:1; }
+
+.cc.done-exercise  .cc-status { color:var(--pink); }
+.cc.done-sober     .cc-status { color:var(--purple); }
+.cc.done-outside   .cc-status { color:var(--orange); }
+.cc.done-reading   .cc-status { color:var(--sage); }
+.cc.done-weight    .cc-status { color:var(--gold); }
+
+
+/* ══════════════════════════════
+   STREAKS
+══════════════════════════════ */
+.page-head {
+  padding: calc(var(--safe-top) + 22px) 24px 0;
+}
+.page-title {
+  font-family:'Playfair Display', serif; font-size:32px; font-weight:700; color:var(--ink); line-height:1.1;
+}
+.page-sub {
+  font-family:'DM Sans', sans-serif; font-size:13px; color:var(--ink3); margin-top:4px;
+}
+
+.sc {
+  margin:16px 24px 0; background:var(--surface); border:1px solid var(--border); padding:18px;
+}
+.sc:last-child { margin-bottom:0; }
+.sc-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+.sc-left {}
+.sc-eyebrow { font-family:'DM Mono', monospace; font-size:8.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink3); margin-bottom:3px; }
+.sc-title { font-family:'Playfair Display', serif; font-size:18px; font-weight:600; color:var(--ink); }
+.sc-streak { text-align:right; }
+.sc-num { font-family:'Playfair Display', serif; font-size:40px; font-weight:700; line-height:1; }
+.sc-unit { font-family:'DM Mono', monospace; font-size:8px; color:var(--ink3); letter-spacing:0.08em; }
+
+.dots { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:14px; }
+.dot {
+  width:18px; height:18px; display:flex; align-items:center; justify-content:center;
+  font-family:'DM Mono', monospace; font-size:6.5px; background:var(--card);
+  color:var(--ink3); border-radius:1px; transition:all 0.15s;
+}
+.dot.dp { background:var(--pink);   color:#fff; }
+.dot.dv { background:var(--purple); color:#fff; }
+.dot.do { background:var(--orange); color:#fff; }
+.dot.ds { background:var(--sage);   color:#fff; }
+.dot.dt { background:var(--bg); border:1.5px solid var(--pink); color:var(--pink); }
+
+.log-btn {
+  width:100%; padding:13px; border:none; cursor:pointer;
+  font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500;
+  letter-spacing:0.01em; transition:all 0.15s; border-radius:1px;
+}
+.log-btn:active:not(.db) { opacity:0.88; transform:scale(0.99); }
+.lb-p { background:var(--pink);   color:#fff; }
+.lb-v { background:var(--purple); color:#fff; }
+.lb-o { background:var(--orange); color:#fff; }
+.lb-s { background:var(--sage);   color:#fff; }
+.db   { background:var(--card); color:var(--ink3); cursor:default; border:1px solid var(--border); }
+
+
+/* ══════════════════════════════
+   WEIGHT
+══════════════════════════════ */
+.w-hero {
+  margin:16px 24px 0; background:var(--surface); border:1px solid var(--border); padding:20px;
+}
+.w-top { display:flex; align-items:flex-end; gap:6px; margin-bottom:2px; }
+.w-num {
+  font-family:'Playfair Display', serif; font-size:56px; font-weight:700;
+  color:var(--ink); line-height:1;
+}
+.w-kg { font-family:'DM Sans', sans-serif; font-size:16px; color:var(--ink3); margin-bottom:8px; }
+.w-sub { font-family:'DM Mono', monospace; font-size:10px; letter-spacing:0.05em; color:var(--ink3); margin-bottom:16px; }
+.w-progress { margin-bottom:18px; }
+.w-prog-labels { display:flex; justify-content:space-between; margin-bottom:6px; }
+.w-prog-label { font-family:'DM Mono', monospace; font-size:9px; color:var(--ink3); }
+.w-bar { height:4px; background:var(--card); border-radius:999px; overflow:hidden; }
+.w-fill { height:100%; background:linear-gradient(90deg, var(--pink), var(--orange)); border-radius:999px; transition:width 0.9s ease; }
+.w-input-row { display:flex; gap:8px; }
+.w-input {
+  flex:1; background:var(--card); border:1px solid var(--border);
+  color:var(--ink); font-family:'DM Mono', monospace; font-size:15px;
+  padding:11px 14px; outline:none; border-radius:1px;
+}
+.w-input:focus { border-color:var(--pink); background:var(--bg); }
+.w-input::placeholder { color:var(--ink3); font-size:12px; }
+.w-log-btn {
+  background:var(--pink); color:#fff; border:none; padding:11px 18px;
+  font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500;
+  cursor:pointer; border-radius:1px;
+}
+.w-log-btn:active { opacity:0.85; }
+.w-history { margin-top:14px; }
+.w-hist-label { font-family:'DM Mono', monospace; font-size:8.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink3); margin-bottom:8px; }
+.w-entry {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 0; border-bottom:1px solid var(--border);
+}
+.w-entry:last-child { border-bottom:none; }
+.we-date { font-family:'DM Mono', monospace; font-size:10px; color:var(--ink3); }
+.we-val { font-family:'Playfair Display', serif; font-size:17px; font-weight:600; color:var(--ink); }
+.we-delta { font-family:'DM Mono', monospace; font-size:10px; }
+.we-delta.dn { color:var(--sage); }
+.we-delta.up { color:var(--pink); }
+
+
+/* ══════════════════════════════
+   GOALS
+══════════════════════════════ */
+.goals-header {
+  padding: calc(var(--safe-top) + 22px) 24px 0;
+}
+.goals-title {
+  font-family:'Playfair Display', serif; font-size:32px; font-weight:700;
+  color:var(--ink); line-height:1.1; margin-bottom:4px;
+}
+.goals-title em { font-style:italic; color:var(--pink); }
+.goals-date {
+  font-family:'DM Mono', monospace; font-size:9.5px; letter-spacing:0.1em;
+  color:var(--ink3); margin-bottom:16px;
+}
+
+/* Stats row */
+.goals-stats {
+  display:flex; gap:8px; margin-bottom:0;
+}
+.gs-item {
+  flex:1; background:var(--surface); border:1px solid var(--border); padding:12px 10px;
+}
+.gs-num { font-family:'Playfair Display', serif; font-size:26px; font-weight:700; line-height:1; margin-bottom:2px; }
+.gs-label { font-family:'DM Mono', monospace; font-size:7.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink3); }
+
+/* Goal sections */
+.goals-section { padding:20px 24px 0; }
+.gs-section-title {
+  font-family:'Playfair Display', serif; font-size:20px; font-weight:600;
+  font-style:italic; color:var(--ink); margin-bottom:12px;
+}
+.g-row {
+  display:flex; align-items:flex-start; gap:12px; padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.g-row:last-child { border-bottom:none; }
+.g-marker { width:6px; height:6px; border-radius:50%; flex-shrink:0; margin-top:6px; }
+.g-marker.pink   { background:var(--pink); }
+.g-marker.orange { background:var(--orange); }
+.g-marker.purple { background:var(--purple); }
+.g-marker.sage   { background:var(--sage); }
+.g-marker.gold   { background:var(--gold); }
+.g-main { flex:1; }
+.g-text { font-size:13.5px; color:var(--ink); line-height:1.4; margin-bottom:2px; }
+.g-note { font-family:'DM Mono', monospace; font-size:9px; color:var(--ink3); letter-spacing:0.02em; }
+
+/* Rules */
+.rules-block { margin:20px 24px 0; padding:20px; background:var(--ink); }
+.rules-eyebrow {
+  font-family:'DM Mono', monospace; font-size:8.5px; letter-spacing:0.18em;
+  text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:14px;
+}
+.rule-row {
+  padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07);
+  font-family:'Playfair Display', serif; font-style:italic; font-size:14px;
+  color:rgba(255,255,255,0.82); line-height:1.4;
+}
+.rule-row:last-child { border-bottom:none; }
+
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(6px);
+  background:var(--ink); color:#fff; font-family:'DM Sans', sans-serif;
+  font-size:12px; font-weight:400; padding:10px 20px; border-radius:999px;
+  opacity:0; transition:all 0.2s ease; white-space:nowrap; z-index:500; pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.cd-card, .ribbon, .journey-wrap, .checks-grid, .sc, .w-hero, .goals-stats { animation:fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scroll" id="mainScroll">
+
+    <!-- ══════════ HOME ══════════ -->
+    <div class="view active" id="view-home">
+
+      <div class="greeting">
+        <div class="greeting-date" id="greetDate">—</div>
+        <div class="greeting-name">Good morning, <em>Zoe.</em></div>
+      </div>
+
+      <!-- Rowing banner (Tue/Thu only) -->
+      <div class="rowing-banner" id="rowingBanner">
+        <div>
+          <div class="rowing-banner-text">🚣 Rowing morning</div>
+          <div class="rowing-banner-sub">6am cox · get up and go</div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="cd-card">
+        <div class="cd-eyebrow">Until your last exam, ever</div>
+        <div class="cd-main">
+          <div class="cd-num" id="cdDays">—</div>
+          <div class="cd-unit">days</div>
+        </div>
+        <div class="cd-sub">May 8th · done forever</div>
+        <div class="cd-live" id="cdLive">—</div>
+      </div>
+
+      <!-- Streak ribbon -->
+      <div class="ribbon">
+        <div class="rib-item">
+          <div class="rib-num" style="color:var(--pink)" id="rEx">0</div>
+          <div class="rib-label">Move</div>
+        </div>
+        <div class="rib-item">
+          <div class="rib-num" style="color:var(--purple)" id="rSb">0</div>
+          <div class="rib-label">Sober</div>
+        </div>
+        <div class="rib-item">
+          <div class="rib-num" style="color:var(--orange)" id="rOut">0</div>
+          <div class="rib-label">Outside</div>
+        </div>
+        <div class="rib-item">
+          <div class="rib-num" style="color:var(--sage)" id="rRd">0</div>
+          <div class="rib-label">Reading</div>
+        </div>
+        <div class="rib-item" style="cursor:pointer" onclick="sw('weight')">
+          <div class="rib-num" style="color:var(--gold);font-size:16px;padding-top:4px;" id="rWt">— kg</div>
+          <div class="rib-label">Weight</div>
+        </div>
+      </div>
+
+      <!-- Journey -->
+      <div class="journey-wrap">
+        <div class="journey-label">
+          <span>Your journey</span>
+          <span class="journey-pct" id="jPct">0%</span>
+        </div>
+        <div class="journey-scroll">
+          <div class="journey-rail" id="jRail">
+            <div class="j-track"></div>
+            <div class="j-prog" id="jProg" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today check-ins -->
+      <div class="checkins-head">
+        <div class="checkins-title">Today</div>
+        <div class="checkins-count" id="chCount">0 of 5</div>
+      </div>
+      <div class="checks-grid">
+        <div class="cc" id="cc-exercise" onclick="tap('exercise')">
+          <div class="cc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="cc-icon">🏃‍♀️</span>
+          <div class="cc-name">Exercise</div>
+          <div class="cc-status" id="cs-exercise">30 min</div>
+        </div>
+        <div class="cc" id="cc-sober" onclick="tap('sober')">
+          <div class="cc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="cc-icon">✨</span>
+          <div class="cc-name">Alcohol-free</div>
+          <div class="cc-status" id="cs-sober">confirm</div>
+        </div>
+        <div class="cc" id="cc-outside" onclick="tap('outside')">
+          <div class="cc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="cc-icon">🌤️</span>
+          <div class="cc-name">Got outside</div>
+          <div class="cc-status" id="cs-outside">early</div>
+        </div>
+        <div class="cc" id="cc-reading" onclick="tap('reading')">
+          <div class="cc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="cc-icon">📖</span>
+          <div class="cc-name">Read today</div>
+          <div class="cc-status" id="cs-reading">any amount</div>
+        </div>
+        <div class="cc wide" id="cc-weight" onclick="tap('weight')">
+          <div class="cc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span class="cc-icon">⚖️</span>
+          <div class="cc-body">
+            <div class="cc-name">Log weight</div>
+            <div class="cc-status" id="cs-weight">tap to go to weight</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /home -->
+
+    <!-- ══════════ STREAKS ══════════ -->
+    <div class="view" id="view-streaks">
+      <div class="page-head" style="padding-bottom:4px;">
+        <div class="page-title">Streaks</div>
+        <div class="page-sub">Keep the chain alive.</div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-header">
+          <div class="sc-left">
+            <div class="sc-eyebrow">Daily movement</div>
+            <div class="sc-title">Exercise</div>
+          </div>
+          <div class="sc-streak">
+            <div class="sc-num" style="color:var(--pink)" id="exN">0</div>
+            <div class="sc-unit">day streak</div>
+          </div>
+        </div>
+        <div class="dots" id="exDots"></div>
+        <button class="log-btn lb-p" id="exBtn" onclick="logEx()">Log today's exercise</button>
+      </div>
+
+      <div class="sc">
+        <div class="sc-header">
+          <div class="sc-left">
+            <div class="sc-eyebrow">Sober · clear · present</div>
+            <div class="sc-title">Alcohol-free</div>
+          </div>
+          <div class="sc-streak">
+            <div class="sc-num" style="color:var(--purple)" id="sbN">0</div>
+            <div class="sc-unit">day streak</div>
+          </div>
+        </div>
+        <div class="dots" id="sbDots"></div>
+        <button class="log-btn lb-v" id="sbBtn" onclick="logSb()">Confirm alcohol-free today</button>
+      </div>
+
+      <div class="sc">
+        <div class="sc-header">
+          <div class="sc-left">
+            <div class="sc-eyebrow">Out of the house</div>
+            <div class="sc-title">Got outside</div>
+          </div>
+          <div class="sc-streak">
+            <div class="sc-num" style="color:var(--orange)" id="outN">0</div>
+            <div class="sc-unit">day streak</div>
+          </div>
+        </div>
+        <div class="dots" id="outDots"></div>
+        <button class="log-btn lb-o" id="outBtn" onclick="logOut()">Log got outside today</button>
+      </div>
+
+      <div class="sc" style="margin-bottom:0">
+        <div class="sc-header">
+          <div class="sc-left">
+            <div class="sc-eyebrow">Daily reading habit</div>
+            <div class="sc-title">Read today</div>
+          </div>
+          <div class="sc-streak">
+            <div class="sc-num" style="color:var(--sage)" id="rdN">0</div>
+            <div class="sc-unit">day streak</div>
+          </div>
+        </div>
+        <div class="dots" id="rdDots"></div>
+        <button class="log-btn lb-s" id="rdBtn" onclick="logRd()">Log reading today</button>
+      </div>
+    </div><!-- /streaks -->
+
+    <!-- ══════════ WEIGHT ══════════ -->
+    <div class="view" id="view-weight">
+      <div class="page-head" style="padding-bottom:4px;">
+        <div class="page-title">Weight</div>
+        <div class="page-sub">Target 55 kg · May 8th.</div>
+      </div>
+
+      <div class="w-hero">
+        <div class="w-top">
+          <div class="w-num" id="wNum">—</div>
+          <div class="w-kg">kg</div>
+        </div>
+        <div class="w-sub" id="wSub">Log your first weight to begin.</div>
+        <div class="w-progress">
+          <div class="w-prog-labels">
+            <span class="w-prog-label" id="wStart">Start</span>
+            <span class="w-prog-label">55 kg</span>
+          </div>
+          <div class="w-bar"><div class="w-fill" id="wFill" style="width:0%"></div></div>
+        </div>
+        <div class="w-input-row">
+          <input class="w-input" type="number" id="wIn" placeholder="e.g. 57.4" step="0.1" min="40" max="120">
+          <button class="w-log-btn" onclick="logW()">Log</button>
+        </div>
+        <div class="w-history" id="wHistWrap" style="display:none">
+          <div class="w-hist-label" style="margin-top:18px;">History</div>
+          <div id="wHist"></div>
+        </div>
+      </div>
+    </div><!-- /weight -->
+
+    <!-- ══════════ GOALS ══════════ -->
+    <div class="view" id="view-goals">
+      <div class="goals-header">
+        <div class="goals-title">Your <em>goals.</em></div>
+        <div class="goals-date">March 30 → May 8, 2026</div>
+        <div class="goals-stats">
+          <div class="gs-item">
+            <div class="gs-num" style="color:var(--pink)" id="gpDays">—</div>
+            <div class="gs-label">Days left</div>
+          </div>
+          <div class="gs-item">
+            <div class="gs-num" style="color:var(--purple)" id="gpBest">—</div>
+            <div class="gs-label">Best streak</div>
+          </div>
+          <div class="gs-item">
+            <div class="gs-num" style="color:var(--sage)" id="gpToday">—</div>
+            <div class="gs-label">Done today</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goals-section">
+        <div class="gs-section-title">Body</div>
+        <div class="g-row">
+          <div class="g-marker pink"></div>
+          <div class="g-main">
+            <div class="g-text">Reach 55 kg by May 8th</div>
+            <div class="g-note">Log weight daily in the weight tab</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker orange"></div>
+          <div class="g-main">
+            <div class="g-text">30 minutes of exercise, every single day</div>
+            <div class="g-note">Running and walking preferred</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker purple"></div>
+          <div class="g-main">
+            <div class="g-text">Cox Tuesday & Thursday at 6am</div>
+            <div class="g-note">Non-negotiable. Already in the calendar.</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker sage"></div>
+          <div class="g-main">
+            <div class="g-text">Stable, consistent, nourishing meals</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker gold"></div>
+          <div class="g-main">
+            <div class="g-text">Out of the house early, every day</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goals-section">
+        <div class="gs-section-title">Academic</div>
+        <div class="g-row">
+          <div class="g-marker purple"></div>
+          <div class="g-main">
+            <div class="g-text">Present Final Year Project</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker purple"></div>
+          <div class="g-main">
+            <div class="g-text">Submit Final Year Report</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker pink"></div>
+          <div class="g-main">
+            <div class="g-text">Complete all remaining assignments</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker orange"></div>
+          <div class="g-main">
+            <div class="g-text">Full focus through the exam block</div>
+            <div class="g-note">May 8th is the finish line</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker gold"></div>
+          <div class="g-main">
+            <div class="g-text">Graduate with First Class Honours 🎓</div>
+            <div class="g-note">The only outcome.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goals-section">
+        <div class="gs-section-title">Life</div>
+        <div class="g-row">
+          <div class="g-marker sage"></div>
+          <div class="g-main">
+            <div class="g-text">Read every day</div>
+            <div class="g-note">Build the habit, not just the streak</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker purple"></div>
+          <div class="g-main">
+            <div class="g-text">Explore new hobbies in your free time</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker pink"></div>
+          <div class="g-main">
+            <div class="g-text">Make real time for the people that matter</div>
+            <div class="g-note">Cris · Chieu · Laura · Anna · Marie · Ronan · Alex · Aoife · Eva · Ava · Sophie · Aoife C.</div>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-marker orange"></div>
+          <div class="g-main">
+            <div class="g-text">Get outside. Get air. Stay present.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-block">
+        <div class="rules-eyebrow">Non-negotiables</div>
+        <div class="rule-row">No alcohol for the entirety of this period.</div>
+        <div class="rule-row">Dating apps deleted. Men are not the priority.</div>
+        <div class="rule-row">30 minutes of movement every day, no exceptions.</div>
+        <div class="rule-row">Out of the house early — every single day.</div>
+        <div class="rule-row">First class honours is the only academic outcome.</div>
+        <div class="rule-row">Protect your energy. You've already won the room.</div>
+      </div>
+      <div style="height:20px"></div>
+    </div><!-- /goals -->
+
+  </div><!-- /scroll -->
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nb active" id="nav-home" onclick="sw('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+      <div class="nb-dot"></div>
+    </button>
+    <button class="nb" id="nav-streaks" onclick="sw('streaks')">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Streaks
+      <div class="nb-dot"></div>
+    </button>
+    <button class="nb" id="nav-weight" onclick="sw('weight')">
+      <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5v1h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h2V7a5 5 0 0 1 5-5z"/></svg>
+      Weight
+      <div class="nb-dot"></div>
+    </button>
+    <button class="nb" id="nav-goals" onclick="sw('goals')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Goals
+      <div class="nb-dot"></div>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ─────────────────────────────────────────────
+const END   = new Date('2026-05-08T23:59:59');
+const START = new Date('2026-03-30T00:00:00');
+const MILESTONES = [
+  { name:'Start',        date:'2026-03-30', type:'s' },
+  { name:'Lough Rinn',  date:'2026-04-06', type:'m' },
+  { name:'FYP Present', date:'2026-04-10', type:'m' },
+  { name:'FYP Submit',  date:'2026-04-18', type:'m' },
+  { name:'Exams begin', date:'2026-04-28', type:'m' },
+  { name:'Last exam 🎓',date:'2026-05-08', type:'e' },
+];
+
+// ── STORAGE ───────────────────────────────────────────────
+const ld = (k,d) => { try { const v=localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const sv = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const td = () => new Date().toISOString().slice(0,10);
+
+let S = {
+  ex:  ld('z3_ex', []),
+  sb:  ld('z3_sb', []),
+  out: ld('z3_out', []),
+  rd:  ld('z3_rd', []),
+  wt:  ld('z3_wt', []),
+  tc:  ld('z3_tc_' + td(), { exercise:false, sober:false, outside:false, reading:false, weight:false }),
+};
+
+// Reset daily checks on new day
+if (ld('z3_day','') !== td()) {
+  sv('z3_day', td());
+  S.tc = { exercise:false, sober:false, outside:false, reading:false, weight:false };
+  sv('z3_tc_' + td(), S.tc);
+}
+
+function saveAll() {
+  sv('z3_ex', S.ex); sv('z3_sb', S.sb); sv('z3_out', S.out);
+  sv('z3_rd', S.rd); sv('z3_wt', S.wt); sv('z3_tc_' + td(), S.tc);
+}
+
+// ── UTILS ─────────────────────────────────────────────────
+const daysLeft = () => Math.max(0, Math.ceil((END - new Date()) / 86400000));
+const fmt = d => new Date(d).toLocaleDateString('en-IE', { day:'numeric', month:'short' });
+const prevDay = s => { const d = new Date(s); d.setDate(d.getDate()-1); return d.toISOString().slice(0,10); };
+
+function streak(arr) {
+  if (!arr.length) return 0;
+  const s = new Set(arr); let n=0, c=td();
+  while (s.has(c)) { n++; c = prevDay(c); }
+  return n;
+}
+
+function allDays() {
+  const r=[]; let d = new Date(START); const now = new Date();
+  while (d <= END && d <= now) { r.push(d.toISOString().slice(0,10)); d.setDate(d.getDate()+1); }
+  return r;
+}
+
+function toast(m) {
+  const t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+const isRowingDay = () => [2,4].includes(new Date().getDay()); // Tue=2, Thu=4
+
+// ── VIEW ──────────────────────────────────────────────────
+function sw(v) {
+  document.querySelectorAll('.view').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(e => e.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('nav-' + v).classList.add('active');
+  document.getElementById('mainScroll').scrollTop = 0;
+  render();
+}
+
+// ── HOME ──────────────────────────────────────────────────
+function renderHome() {
+  const now = new Date();
+  const dl = daysLeft();
+
+  // Greeting date
+  document.getElementById('greetDate').textContent =
+    now.toLocaleDateString('en-IE', { weekday:'long', day:'numeric', month:'long' });
+
+  // Rowing
+  document.getElementById('rowingBanner').classList.toggle('show', isRowingDay());
+
+  // Countdown
+  document.getElementById('cdDays').textContent = dl === 0 ? '🎓' : dl;
+  const midnight = new Date(); midnight.setHours(23,59,59,999);
+  const ms = midnight - now;
+  const h = Math.floor(ms/3600000), m = Math.floor((ms%3600000)/60000);
+  document.getElementById('cdLive').textContent = dl === 0 ? 'You did it.' : `${h}h ${m}m left today`;
+
+  // Ribbon streaks
+  document.getElementById('rEx').textContent  = streak(S.ex);
+  document.getElementById('rSb').textContent  = streak(S.sb);
+  document.getElementById('rOut').textContent = streak(S.out);
+  document.getElementById('rRd').textContent  = streak(S.rd);
+  const lw = S.wt.length ? S.wt[S.wt.length-1].val : null;
+  document.getElementById('rWt').textContent = lw ? lw.toFixed(1)+' kg' : '— kg';
+
+  // Journey
+  const rail = document.getElementById('jRail');
+  rail.querySelectorAll('.jms').forEach(e => e.remove());
+  const total = END - START, elapsed = Math.min(now, END) - START;
+  const pct = Math.max(0, Math.min(100, (elapsed/total)*100));
+  document.getElementById('jProg').style.width = pct + '%';
+  document.getElementById('jPct').textContent = Math.round(pct) + '%';
+  const todStr = td();
+  MILESTONES.forEach(m => {
+    const mDate = new Date(m.date);
+    const past = mDate < now && m.date !== todStr;
+    const cur  = m.date === todStr;
+    const el = document.createElement('div'); el.className = 'jms';
+    const dotCls = m.type==='e' ? 'end' : past ? 'past' : cur ? 'now' : 'future';
+    const nameDim = (!past && !cur) ? ' dim' : '';
+    el.innerHTML = `<div class="jms-dot ${dotCls}"></div>
+      <div class="jms-name${nameDim}">${m.name}</div>
+      <div class="jms-date">${fmt(m.date)}</div>`;
+    rail.appendChild(el);
+  });
+
+  // Check-in cards
+  const doneMap = {
+    exercise: S.ex.includes(todStr),
+    sober:    S.sb.includes(todStr),
+    outside:  S.out.includes(todStr),
+    reading:  S.rd.includes(todStr),
+    weight:   S.wt.some(w => w.date === todStr),
+  };
+  const pendText = { exercise:'30 min', sober:'confirm', outside:'early', reading:'any amount', weight:'tap to go to weight' };
+  let done = 0;
+  ['exercise','sober','outside','reading','weight'].forEach(k => {
+    const d = doneMap[k], card = document.getElementById('cc-'+k), stat = document.getElementById('cs-'+k);
+    if (d) done++;
+    const wide = k === 'weight';
+    card.className = 'cc' + (wide ? ' wide' : '') + (d ? ' done-'+k : '');
+    stat.textContent = d ? 'done ✓' : pendText[k];
+  });
+  document.getElementById('chCount').textContent = `${done} of 5`;
+}
+
+// ── STREAKS ───────────────────────────────────────────────
+function mkDots(id, arr, cls) {
+  const c = document.getElementById(id); c.innerHTML = '';
+  allDays().forEach(d => {
+    const dot = document.createElement('div'); dot.className = 'dot';
+    dot.textContent = new Date(d).getDate();
+    if (d === td()) dot.classList.add('dt');
+    else if (arr.includes(d)) dot.classList.add(cls);
+    c.appendChild(dot);
+  });
+}
+
+function renderStreaks() {
+  const es=streak(S.ex), ss=streak(S.sb), os=streak(S.out), rs=streak(S.rd);
+  document.getElementById('exN').textContent  = es;
+  document.getElementById('sbN').textContent  = ss;
+  document.getElementById('outN').textContent = os;
+  document.getElementById('rdN').textContent  = rs;
+  mkDots('exDots',  S.ex,  'dp');
+  mkDots('sbDots',  S.sb,  'dv');
+  mkDots('outDots', S.out, 'do');
+  mkDots('rdDots',  S.rd,  'ds');
+  [
+    { id:'exBtn',  done:S.ex.includes(td()),  cls:'lb-p', ok:`✓ ${es}-day streak`,     pend:"Log today's exercise" },
+    { id:'sbBtn',  done:S.sb.includes(td()),  cls:'lb-v', ok:`✓ ${ss} days alcohol-free`, pend:'Confirm alcohol-free today' },
+    { id:'outBtn', done:S.out.includes(td()), cls:'lb-o', ok:`✓ ${os} days outside`,  pend:'Log got outside today' },
+    { id:'rdBtn',  done:S.rd.includes(td()),  cls:'lb-s', ok:`✓ ${rs}-day reading streak`, pend:'Log reading today' },
+  ].forEach(({ id, done, cls, ok, pend }) => {
+    const b = document.getElementById(id);
+    b.className = 'log-btn ' + (done ? 'db' : cls);
+    b.textContent = done ? ok : pend;
+  });
+}
+
+function tap(k) {
+  if (k === 'weight') { sw('weight'); return; }
+  if (S.tc[k]) return;
+  S.tc[k] = true;
+  if (k==='exercise' && !S.ex.includes(td()))  S.ex.push(td());
+  if (k==='sober'    && !S.sb.includes(td()))  S.sb.push(td());
+  if (k==='outside'  && !S.out.includes(td())) S.out.push(td());
+  if (k==='reading'  && !S.rd.includes(td()))  S.rd.push(td());
+  saveAll(); renderHome(); renderStreaks();
+  const msgs = { exercise:'🏃 Exercise logged!', sober:'✨ Staying sober — yes!', outside:'🌤 Got outside!', reading:'📖 Read today!' };
+  toast(msgs[k]);
+}
+
+function logEx()  { if(S.ex.includes(td()))return;  S.ex.push(td());  S.tc.exercise=true; saveAll(); renderStreaks(); renderHome(); toast('🏃 '+streak(S.ex)+'-day streak!'); }
+function logSb()  { if(S.sb.includes(td()))return;  S.sb.push(td());  S.tc.sober=true;    saveAll(); renderStreaks(); renderHome(); toast('✨ '+streak(S.sb)+' days alcohol-free!'); }
+function logOut() { if(S.out.includes(td()))return; S.out.push(td()); S.tc.outside=true;  saveAll(); renderStreaks(); renderHome(); toast('🌤 '+streak(S.out)+' days outside!'); }
+function logRd()  { if(S.rd.includes(td()))return;  S.rd.push(td());  S.tc.reading=true;  saveAll(); renderStreaks(); renderHome(); toast('📖 '+streak(S.rd)+'-day reading streak!'); }
+
+// ── WEIGHT ────────────────────────────────────────────────
+function renderWeight() {
+  const h = S.wt, lat = h.length ? h[h.length-1].val : null;
+  if (lat !== null) {
+    document.getElementById('wNum').textContent = lat.toFixed(1);
+    const diff = lat - 55;
+    document.getElementById('wSub').textContent =
+      diff <= 0 ? '🎉 Target reached! Incredible.' : `${diff.toFixed(1)} kg to go.`;
+    const startW = h[0].val, drop = Math.max(0.1, startW - 55);
+    document.getElementById('wFill').style.width = Math.min(100, Math.max(0, ((startW-lat)/drop)*100)) + '%';
+    document.getElementById('wStart').textContent = startW.toFixed(1) + ' kg';
+  }
+  const wrap = document.getElementById('wHistWrap');
+  const el = document.getElementById('wHist'); el.innerHTML = '';
+  if (h.length) {
+    wrap.style.display = 'block';
+    h.slice().reverse().slice(0,8).forEach((e, i) => {
+      const prev = h[h.length-2-i], delta = prev ? e.val - prev.val : null;
+      const d = document.createElement('div'); d.className = 'w-entry';
+      d.innerHTML = `<span class="we-date">${fmt(e.date)}</span>
+        <span class="we-val">${e.val.toFixed(1)} kg</span>
+        ${delta !== null ? `<span class="we-delta ${delta<0?'dn':'up'}">${delta>0?'+':''}${delta.toFixed(1)}</span>` : ''}`;
+      el.appendChild(d);
+    });
+  }
+}
+
+function logW() {
+  const inp = document.getElementById('wIn'), v = parseFloat(inp.value);
+  if (!v || v < 40 || v > 120) { toast('Enter a valid weight'); return; }
+  const i = S.wt.findIndex(w => w.date === td());
+  if (i >= 0) S.wt[i].val = v; else S.wt.push({ date:td(), val:v });
+  S.tc.weight = true; inp.value = '';
+  saveAll(); renderWeight(); renderHome();
+  toast(`⚖️ ${v.toFixed(1)} kg logged`);
+}
+document.getElementById('wIn').addEventListener('keydown', e => { if (e.key === 'Enter') logW(); });
+
+// ── GOALS ─────────────────────────────────────────────────
+function renderGoals() {
+  document.getElementById('gpDays').textContent = daysLeft();
+  const best = Math.max(streak(S.ex), streak(S.sb), streak(S.out), streak(S.rd));
+  document.getElementById('gpBest').textContent = best;
+  const todayDone = [S.ex, S.sb, S.out, S.rd].filter(a => a.includes(td())).length
+    + (S.wt.some(w => w.date === td()) ? 1 : 0);
+  document.getElementById('gpToday').textContent = `${todayDone}/5`;
+}
+
+// ── LIVE UPDATE ───────────────────────────────────────────
+setInterval(() => {
+  if (document.getElementById('view-home').classList.contains('active')) {
+    const midnight = new Date(); midnight.setHours(23,59,59,999);
+    const ms = midnight - new Date();
+    const h = Math.floor(ms/3600000), m = Math.floor((ms%3600000)/60000);
+    const el = document.getElementById('cdLive');
+    if (el) el.textContent = `${h}h ${m}m left today`;
+  }
+}, 30000);
+
+// ── RENDER ────────────────────────────────────────────────
+function render() { renderHome(); renderStreaks(); renderWeight(); renderGoals(); }
+render();
+</script>
+</body>
+</html>
